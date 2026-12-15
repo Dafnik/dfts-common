@@ -13,14 +13,14 @@
     "format:check": "PRETTIER_EXPERIMENTAL_CLI=1 prettier --check .",
     "format": "PRETTIER_EXPERIMENTAL_CLI=1 prettier --write ."
   },
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.1",
   "private": true,
   "dependencies": {
     "chokidar": "5.0.0",
     "tslib": "2.9.1"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.5",
+    "@arethetypeswrong/cli": "0.18.6",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@jscutlery/semver": "6.2.0",
@@ -35,22 +35,22 @@
     "@typescript-eslint/utils": "8.74.0",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsonc": "3.4.2",
     "fs-extra": "11.4.1",
     "jsdom": "29.1.1",
     "jsonc-eslint-parser": "3.3.2",
     "nx": "24.0.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "prettier-plugin-organize-attributes": "1.0.0",
     "prettier-plugin-sort-json": "4.3.0",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "rollup": "4.68.9",
+    "rollup": "4.70.2",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
-    "vite": "8.4.0",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   }
 }

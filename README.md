@@ -6,8 +6,10 @@ The collection of collections.
 
 ## Development
 
-Use Node.js 24 and the pnpm version pinned in `package.json`. Run `pnpm install --frozen-lockfile` at the workspace root.
-Use the Vite+ CLI for tasks. If it is only installed locally, replace `vp` with `pnpm exec vp`. Each package ships ESM and TypeScript declarations from its own `dist/` directory.
+Install [Vite+](https://viteplus.dev/guide/), then run `vp install --frozen-lockfile` from the workspace root.
+Vite+ manages the runtime and package manager versions for you.
+
+Each package ships ESM and TypeScript declarations from its own `dist/` directory.
 
 | Command                              | Purpose                                                                    |
 | ------------------------------------ | -------------------------------------------------------------------------- |

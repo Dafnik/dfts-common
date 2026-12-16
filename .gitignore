@@ -27,7 +27,7 @@ node_modules
 # misc
 /.sass-cache
 /connect.lock
-/coverage
+coverage
 /libpeerconnection.log
 npm-debug.log
 yarn-error.log
@@ -38,16 +38,10 @@ testem.log
 .DS_Store
 Thumbs.db
 
-.nx/cache
-.nx/workspace-data
-/libs/dfts-qrcode/spec/image.png
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
+/packages/dfts-qrcode/spec/image.png
 
 .claude/worktrees
 .claude/settings.local.json
-.nx/polygraph
-.nx/self-healing
-.nx/migrate-runs
-vitest.config.*.timestamp*
 .vitest
+.viteplus
+/.nx/

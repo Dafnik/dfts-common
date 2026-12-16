@@ -9,9 +9,9 @@
     "security:minimumReleaseAgeNpm",
     ":preserveSemverRanges",
     ":rebaseStalePrs",
-    ":semanticCommitTypeAll(chore)"
+    ":semanticCommitTypeAll(chore)",
+    "group:vitePlus"
   ],
-  "ignorePaths": ["**/libs/**"],
   "labels": ["dependencies"],
   "lockFileMaintenance": {
     "automerge": true,
@@ -22,30 +22,23 @@
   },
   "packageRules": [
     {
-      "enabled": false,
-      "groupName": "nx workspace",
-      "matchPackageNames": ["/^@nx//", "/nx/"]
-    },
-    {
       "groupName": "typescript types",
       "matchPackageNames": ["/^@types/i"]
-    },
-    {
-      "groupName": "eslint dependencies",
-      "matchPackageNames": ["eslint", "@typescript-eslint/{/,}**"]
     },
     {
       "groupName": "typescript dependencies",
       "matchPackageNames": ["typescript", "tslib"]
     },
     {
-      "excludePackageNames": ["typescript", "tslib", "eslint", "nx", "/^@typescript-eslint\\//", "/^@types\\//", "/^@nx\\//"],
       "groupName": "minor-updates",
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchSourceUrls": ["!https://github.com/voidzero-dev/vite-plus", "!https://github.com/vitest-dev/vitest"],
+      "matchPackageNames": ["!typescript", "!tslib", "!/^@types\\//"]
     },
     {
       "groupName": "major-update",
-      "matchUpdateTypes": ["major"]
+      "matchUpdateTypes": ["major"],
+      "matchSourceUrls": ["!https://github.com/voidzero-dev/vite-plus", "!https://github.com/vitest-dev/vitest"]
     }
   ],
   "schedule": ["* * 1,15 * *"],

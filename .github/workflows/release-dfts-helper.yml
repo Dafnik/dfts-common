@@ -3,7 +3,7 @@ name: release dfts-helper
 on:
   push:
     tags:
-      - 'dfts-helper*'
+      - 'dfts-helper@*'
 
 permissions:
   id-token: write # Required for OIDC
@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   dfts-helper:
-    uses: dafnik/dfts-common/.github/workflows/release.yml@main
+    uses: ./.github/workflows/release.yml
     with:
       lib: dfts-helper

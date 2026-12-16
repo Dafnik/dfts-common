@@ -1,15 +1,9 @@
 packages:
-  - apps/playground2
+  - packages/*
+
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vitest: 5.1.2
 
 allowBuilds:
-  nx: true
-  unrs-resolver: false
-
-ignoredBuiltDependencies:
-  - lmdb
-  - sharp
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
-  - nx
+  esbuild: true

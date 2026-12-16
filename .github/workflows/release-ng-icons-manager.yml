@@ -3,7 +3,7 @@ name: release ng-icons-manager
 on:
   push:
     tags:
-      - 'ng-icons-manager*'
+      - 'ng-icons-manager@*'
 
 permissions:
   id-token: write # Required for OIDC
@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   ng-icons-manager:
-    uses: dafnik/dfts-common/.github/workflows/release.yml@main
+    uses: ./.github/workflows/release.yml
     with:
       lib: ng-icons-manager

@@ -4,14 +4,50 @@
 
 The collection of collections.
 
-## Useful commands
+## Development
 
-| Description  | Command                                                                                                                                |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Prettify all | `pnpm prettify`                                                                                                                        |
-| Test lib     | `pnpm exec nx run <LIBRARY>:test`                                                                                                      |
-| Build lib    | `pnpm exec nx run <LIBRARY>:build`                                                                                                     |
-| Release lib  | `pnpm exec nx run <LIBRARY>:version --releaseAs=<major, minor, patch, premajor, preminor, prepatch, prerelease> --preid=<alpha,beta> ` |
+Install [Vite+](https://viteplus.dev/guide/), then run `vp install --frozen-lockfile` from the workspace root.
+Vite+ manages the runtime and package manager versions for you.
+
+Each package ships ESM and TypeScript declarations from its own `dist/` directory.
+
+| Command                              | Purpose                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------- |
+| `vp run build`                       | Build all packages with Vite+ caching                                      |
+| `vp run test`                        | Run package tests and release helper tests                                 |
+| `vp check`                           | Check formatting, lint rules and TypeScript                                |
+| `vp fmt`                             | Format the workspace                                                       |
+| `vp run --cache dfts-helper#build`   | Build one package                                                          |
+| `vp run dfts-helper#test --coverage` | Generate HTML and Cobertura reports in the package's `coverage/` directory |
+
+## Releases
+
+Run `vp run changeset` for each publishable change. Select **one package per changeset** so it can ship independently.
+For a change affecting two packages, run the command twice. Commit the generated Markdown files with the change.
+
+| Command                                | Scope                                           |
+| -------------------------------------- | ----------------------------------------------- |
+| `vp run release:status`                | List pending versions and their changeset files |
+| `vp run release --dry-run`             | Preview every pending release                   |
+| `vp run release dfts-helper --dry-run` | Preview one package                             |
+| `vp run release dfts-helper`           | Prepare only dfts-helper locally                |
+| `vp run release`                       | Prepare all pending packages locally            |
+
+Previews work offline and leave the workspace and Git refs unchanged. To prepare a release, start from a clean `main`
+matching `origin/main`. Review the version table and confirm. Changesets updates the selected versions and changelogs,
+consumes their changesets and creates a local commit. The helper tags that commit and prints the push command.
+Declining the prompt leaves everything unchanged. If versioning fails before the commit, the helper restores the release files.
+
+**Publishing is manual.** Inspect the release with `git show`, then run the printed command to push the commit and its
+specific tags together. For example, a single package release might print:
+
+```sh
+git push --atomic origin main dfts-helper@2.2.0
+```
+
+Push the prepared release before starting another. Each tag triggers its own package workflow. The shared workflow checks
+the tag and changelog, tests and builds the package, publishes the tarball to npm with provenance, then attaches a ZIP to the
+GitHub release. Each npm package needs a trusted publisher configured for its calling workflow (`release-<package>.yml`).
 
 ## Subprojects
 

@@ -1,0 +1,71 @@
+{
+  "name": "ng-icons-manager",
+  "version": "2.0.2",
+  "private": false,
+  "description": "CLI utility for Angular projects that automatically scans your templates for used icons from @ng-icons packages and copies only those into your project folder.",
+  "keywords": [
+    "angular",
+    "angular2",
+    "icons",
+    "ng",
+    "ng-icons",
+    "ngx",
+    "typescript"
+  ],
+  "homepage": "https://github.com/Dafnik/dfts-common/tree/main/packages/ng-icons-manager",
+  "bugs": {
+    "url": "https://github.com/Dafnik/dfts-common/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Dafnik",
+    "email": "contact@dafnik.me",
+    "url": "https://dafnik.me"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:Dafnik/dfts-common.git",
+    "directory": "packages/ng-icons-manager"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/Dafnik"
+    },
+    {
+      "type": "liberapay",
+      "url": "https://liberapay.com/Dafnik"
+    }
+  ],
+  "bin": {
+    "ng-icons-manager": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "vp run --cache build && vp test run"
+  },
+  "dependencies": {
+    "chokidar": "5.0.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

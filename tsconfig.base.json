@@ -1,44 +1,15 @@
 {
-  "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": ".",
-    "declaration": false,
-    "downlevelIteration": true,
-    "emitDecoratorMetadata": true,
-    "esModuleInterop": true,
-    "experimentalDecorators": true,
-    "forceConsistentCasingInFileNames": true,
-    "ignoreDeprecations": "6.0",
-    "importHelpers": true,
-    "lib": ["ES2022", "dom"],
-    "module": "esnext",
-    "moduleResolution": "node",
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,
-    "noImplicitThis": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedSideEffectImports": false,
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "paths": {
-      "dfts-helper": ["libs/dfts-helper/src/index.ts"],
-      "dfts-qrcode": ["libs/dfts-qrcode/src/index.ts"],
-      "ng-icons-manager": ["libs/ng-icons-manager/src/index.ts"]
-    },
-    "rootDir": ".",
-    "skipDefaultLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "sourceMap": true,
-    "strict": true,
-    "strictBindCallApply": true,
-    "strictFunctionTypes": true,
-    "strictNullChecks": true,
-    "target": "ES2022",
-    "types": ["node"],
-    "useDefineForClassFields": false,
-    "useUnknownInCatchVariables": true
-  },
-  "exclude": ["node_modules", "tmp"]
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  }
 }

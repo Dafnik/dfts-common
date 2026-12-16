@@ -1,15 +1,5 @@
 packages:
-  - apps/playground2
+  - packages/*
 
 allowBuilds:
-  nx: true
-  unrs-resolver: false
-
-ignoredBuiltDependencies:
-  - lmdb
-  - sharp
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
-  - nx
+  esbuild: true

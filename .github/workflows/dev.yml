@@ -31,19 +31,6 @@ jobs:
       - run: vp check
       - run: vp run test:release
 
-  commitlint:
-    name: Commitlint Check
-    runs-on: ubuntu-latest
-    steps:
-      # Needed to get the commitlint config
-      - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-
-      - name: Run commitlint
-        uses: dafnik/commitlint@ff572ed77bd50caa1fba2ad1bc0f179aa6a21ba4 # v1.3.1
-
   # JOB to run change detection
   changes:
     runs-on: ubuntu-latest

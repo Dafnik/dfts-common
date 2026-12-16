@@ -11,6 +11,8 @@ permissions: {}
 
 jobs:
   prepare:
+    outputs:
+      node-version: ${{ steps.setup.outputs.node-version }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -21,8 +23,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
+        id: setup
         with:
-          node-version-file: .node-version
+          node-version-file: package.json
           cache: true
           run-install: |
             - args: ['--frozen-lockfile', '--ignore-scripts']
@@ -57,7 +60,7 @@ jobs:
     steps:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: '26'
+          node-version: ${{ needs.prepare.outputs.node-version }}
           package-manager-cache: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:

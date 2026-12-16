@@ -63,7 +63,7 @@
     "test": "vp run --cache build && vp test run"
   },
   "dependencies": {
-    "chokidar": "5.0.0"
+    "chokidar": "6.0.1"
   },
   "engines": {
     "node": ">=22.18.0"

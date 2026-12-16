@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version-file: .node-version
+          node-version-file: package.json
           cache: true
           run-install: |
             - args: ['--frozen-lockfile', '--ignore-scripts']
@@ -54,7 +54,6 @@ jobs:
               - 'tools/**'
               - 'vite.config.ts'
               - 'pnpm-workspace.yaml'
-              - '.node-version'
               - 'pnpm-lock.yaml'
               - '.github/**'
             dfts-qrcode:
@@ -63,7 +62,6 @@ jobs:
               - 'tools/**'
               - 'vite.config.ts'
               - 'pnpm-workspace.yaml'
-              - '.node-version'
               - 'pnpm-lock.yaml'
               - '.github/**'
             ng-icons-manager:
@@ -72,7 +70,6 @@ jobs:
               - 'tools/**'
               - 'vite.config.ts'
               - 'pnpm-workspace.yaml'
-              - '.node-version'
               - 'pnpm-lock.yaml'
               - '.github/**'
 
@@ -95,7 +92,7 @@ jobs:
           persist-credentials: false
       - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version-file: .node-version
+          node-version-file: package.json
           cache: true
           run-install: |
             - args: ['--frozen-lockfile', '--ignore-scripts']
